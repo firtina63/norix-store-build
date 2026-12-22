@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Norix.Engine.UI</AssemblyName>
+    <RootNamespace>Norix.Engine.UI</RootNamespace>
+    <Version>2.0.0</Version>
+    <Description>Nori v1.2.3 (Norixium.Shell + Norixium.Audio 64-Kanal DSP) üzerine kurulu DirectX GPU hızlandırmalı WPF arayüz motoru.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Norixium\src\Norixium.Abstractions\Norixium.Abstractions.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.Core\Norixium.Core.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.Audio\Norixium.Audio.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.Shell\Norixium.Shell.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.HybridAI\Norixium.HybridAI.csproj" />
+    <ProjectReference Include="..\Norix.Engine.Core\Norix.Engine.Core.csproj" />
+  </ItemGroup>
+</Project>

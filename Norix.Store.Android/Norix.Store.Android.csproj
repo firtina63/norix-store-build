@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>NorixStoreAndroid</AssemblyName>
+    <RootNamespace>Norix.Store.Android</RootNamespace>
+    <ApplicationId>com.norixium.store</ApplicationId>
+    <ApplicationTitle>Norix Store</ApplicationTitle>
+    <ApplicationDisplayVersion>5.7.0.1</ApplicationDisplayVersion>
+    <ApplicationVersion>570</ApplicationVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Norixium\src\Norixium.Abstractions\Norixium.Abstractions.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.Core\Norixium.Core.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.Network\Norixium.Network.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.HybridAI\Norixium.HybridAI.csproj" />
+    <ProjectReference Include="..\Norix.Engine.Core\Norix.Engine.Core.csproj" />
+  </ItemGroup>
+</Project>

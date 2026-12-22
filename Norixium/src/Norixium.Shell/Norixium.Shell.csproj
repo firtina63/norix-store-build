@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>Norixium.Shell</RootNamespace>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Norixium.Abstractions\Norixium.Abstractions.csproj" />
+    <ProjectReference Include="..\Norixium.Core\Norixium.Core.csproj" />
+    <ProjectReference Include="..\Norixium.RHI\Norixium.RHI.csproj" />
+  </ItemGroup>
+</Project>

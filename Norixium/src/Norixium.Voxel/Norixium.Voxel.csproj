@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Norixium.Voxel</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Norixium.Abstractions\Norixium.Abstractions.csproj" />
+    <ProjectReference Include="..\Norixium.Core\Norixium.Core.csproj" />
+    <ProjectReference Include="..\Norixium.Physics\Norixium.Physics.csproj" />
+    <ProjectReference Include="..\Norixium.NativeBridge\Norixium.NativeBridge.csproj" />
+  </ItemGroup>
+</Project>

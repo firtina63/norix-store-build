@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Norixium.Audio</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Norixium.Abstractions\Norixium.Abstractions.csproj" />
+    <ProjectReference Include="..\Norixium.Core\Norixium.Core.csproj" />
+  </ItemGroup>
+</Project>

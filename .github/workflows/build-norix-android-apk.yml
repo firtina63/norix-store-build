@@ -1,0 +1,31 @@
+name: Build Norix Store Android APK (Nori v1.2.3)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install .NET Android Workload
+        run: dotnet workload install android
+
+      - name: Publish Norix Store Android APK
+        run: |
+          dotnet publish Norix.Store.Android/Norix.Store.Android.csproj -c Release -f net8.0-android -p:AndroidPackageFormat=apk -o ./apk-output
+
+      - name: Upload Norix Store APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NorixStore-Android-v5.7.0.1-APK
+          path: ./apk-output/*-Signed.apk

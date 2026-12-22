@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Norixium.Tests</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Norixium.Abstractions\Norixium.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.Core\Norixium.Core.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.Physics\Norixium.Physics.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.RHI\Norixium.RHI.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.Audio\Norixium.Audio.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.Network\Norixium.Network.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.HybridAI\Norixium.HybridAI.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.Voxel\Norixium.Voxel.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.NativeBridge\Norixium.NativeBridge.csproj" />
+    <ProjectReference Include="..\..\src\Norixium.Shell\Norixium.Shell.csproj" />
+  </ItemGroup>
+</Project>

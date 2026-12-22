@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Norixium.Abstractions", "Norixium\src\Norixium.Abstractions\Norixium.Abstractions.csproj", "{89DE855C-5FBD-5E7E-A16D-839FC1247D27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Norixium.Core", "Norixium\src\Norixium.Core\Norixium.Core.csproj", "{B9E68ABD-2820-575E-9DBD-54AC178451C9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Norixium.Network", "Norixium\src\Norixium.Network\Norixium.Network.csproj", "{7129A3EB-C6B8-5952-BA2E-0F7F98E3B8C4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Norixium.HybridAI", "Norixium\src\Norixium.HybridAI\Norixium.HybridAI.csproj", "{9B9DCFCC-58BF-54B5-8044-3AB1A209CC0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Norix.Engine.Core", "Norix.Engine.Core\Norix.Engine.Core.csproj", "{5761D4FD-0336-557F-8B50-225009BB12B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Norix.Store.Android", "Norix.Store.Android\Norix.Store.Android.csproj", "{1471694A-F877-5EE4-83D5-7DEFAB726390}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89DE855C-5FBD-5E7E-A16D-839FC1247D27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89DE855C-5FBD-5E7E-A16D-839FC1247D27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89DE855C-5FBD-5E7E-A16D-839FC1247D27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89DE855C-5FBD-5E7E-A16D-839FC1247D27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B9E68ABD-2820-575E-9DBD-54AC178451C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9E68ABD-2820-575E-9DBD-54AC178451C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9E68ABD-2820-575E-9DBD-54AC178451C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9E68ABD-2820-575E-9DBD-54AC178451C9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7129A3EB-C6B8-5952-BA2E-0F7F98E3B8C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7129A3EB-C6B8-5952-BA2E-0F7F98E3B8C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7129A3EB-C6B8-5952-BA2E-0F7F98E3B8C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7129A3EB-C6B8-5952-BA2E-0F7F98E3B8C4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B9DCFCC-58BF-54B5-8044-3AB1A209CC0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B9DCFCC-58BF-54B5-8044-3AB1A209CC0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B9DCFCC-58BF-54B5-8044-3AB1A209CC0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B9DCFCC-58BF-54B5-8044-3AB1A209CC0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5761D4FD-0336-557F-8B50-225009BB12B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5761D4FD-0336-557F-8B50-225009BB12B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5761D4FD-0336-557F-8B50-225009BB12B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5761D4FD-0336-557F-8B50-225009BB12B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1471694A-F877-5EE4-83D5-7DEFAB726390}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1471694A-F877-5EE4-83D5-7DEFAB726390}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1471694A-F877-5EE4-83D5-7DEFAB726390}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1471694A-F877-5EE4-83D5-7DEFAB726390}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

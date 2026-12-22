@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Norix.Engine.Core</AssemblyName>
+    <RootNamespace>Norix.Engine.Core</RootNamespace>
+    <Version>2.0.0</Version>
+    <Company>Norixium Systems</Company>
+    <Product>Norix Cross-Platform Engine Core (Nori v1.2.3 Powered)</Product>
+    <Description>PC (NORIX LAUNCHER) ve Android (NORIX STORE) ortak çekirdeği — Nori v1.2.3 OmniPlatform ApexStudio tabanlı.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Norixium\src\Norixium.Abstractions\Norixium.Abstractions.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.Core\Norixium.Core.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.Network\Norixium.Network.csproj" />
+    <ProjectReference Include="..\Norixium\src\Norixium.HybridAI\Norixium.HybridAI.csproj" />
+  </ItemGroup>
+</Project>

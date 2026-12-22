@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>NORIX STORE — Nori v1.2.3</title>
+<style>
+  :root {
+    --bg: #060A14;
+    --sidebar: #0A101E;
+    --surface: #10182B;
+    --elev: #18243E;
+    --accent: #00E0F8;
+    --accent2: #8454F0;
+    --gold: #F5B942;
+    --emerald: #10B981;
+    --danger: #EF4444;
+    --text: #F4F7FC;
+    --muted: #94A3B8;
+    --border: #2E4466;
+    --radius: 12px;
+    --scale: 1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    font-size: calc(14px * var(--scale));
+    min-height: 100vh; overflow-x: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 46%),
+      radial-gradient(circle at 12% 85%, color-mix(in srgb, var(--accent2) 15%, transparent), transparent 45%);
+    padding-bottom: 84px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--sidebar) 94%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; line-height: 1.1; }
+  .brand-sub { font-size: 10px; color: var(--accent); font-weight: 700; letter-spacing: 0.5px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    background: rgba(10,16,28,0.85); border: 1px solid var(--border); color: var(--muted);
+  }
+  .pill.ok { border-color: var(--emerald); color: var(--emerald); }
+  .pill.gold { border-color: var(--gold); color: var(--gold); }
+  .btn {
+    border: 1px solid var(--border); background: var(--elev); color: var(--text);
+    padding: 9px 13px; border-radius: calc(var(--radius) - 2px); font-weight: 700; font-size: 12px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform .1s ease, filter .15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 35%, #102a42), #0e243a); border-color: var(--accent); color: #fff; }
+  .btn.emerald { background: linear-gradient(180deg, #16ba86, #0d8060); border-color: #5eeebe; color: #fff; }
+  .btn.gold { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 36%, #3f2b11), #34210b); border-color: var(--gold); color: #fef2cc; }
+  .btn.danger { background: linear-gradient(180deg, rgba(239,68,68,.32), #301016); border-color: var(--danger); color: #feced2; }
+  .btn.ghost { background: rgba(255,255,255,.05); }
+  .btn.sm { padding: 6px 10px; font-size: 11px; }
+  .container { padding: 14px; max-width: 720px; margin: 0 auto; }
+  .card {
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; margin-bottom: 14px;
+  }
+  .hero {
+    position: relative; border-radius: calc(var(--radius) + 4px); overflow: hidden;
+    border: 1px solid var(--border); min-height: 220px; margin-bottom: 16px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background-size: cover; background-position: center;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6,10,20,0.12) 0%, rgba(6,10,20,0.78) 55%, rgba(6,10,20,0.97) 100%);
+  }
+  .hero-body { position: relative; z-index: 2; padding: 16px; }
+  .hero h1 { margin: 8px 0 6px; font-size: 21px; font-weight: 800; }
+  .hero p { margin: 0 0 12px; font-size: 12px; color: #d0dae8; line-height: 1.45; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sec-title { font-size: 14px; font-weight: 800; margin: 16px 0 10px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .sec-title span.tag { font-size: 11px; color: var(--accent); font-weight: 700; }
+  .grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 560px) { .grid-cards { grid-template-columns: 1fr 1fr; } }
+  .store-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .store-media { position: relative; height: 124px; background-size: cover; background-position: center; }
+  .store-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,16,.15), rgba(16,24,43,.92)); }
+  .store-ico { position: absolute; top: 10px; left: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 9px; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+  .store-badge { position: absolute; top: 10px; right: 10px; z-index: 2; }
+  .store-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .store-name { font-weight: 800; font-size: 14px; }
+  .store-meta { font-size: 11px; color: var(--muted); }
+  .store-desc { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; margin-bottom: 6px; }
+  .input, textarea {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; font-size: 12.5px; outline: none; font-family: inherit;
+  }
+  .input:focus, textarea:focus { border-color: var(--accent); }
+  .seg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .seg-btn {
+    padding: 10px; text-align: center; border-radius: 10px; font-weight: 800; font-size: 12px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  }
+  .seg-btn.active { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .theme-tile {
+    padding: 10px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer;
+  }
+  .dots { display: flex; gap: 5px; margin-bottom: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: color-mix(in srgb, var(--sidebar) 96%, transparent);
+    backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+    padding: 6px 4px 8px;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 700; color: var(--muted); cursor: pointer; padding: 4px 2px;
+  }
+  .nav-item.active { color: var(--accent); }
+  .nav-item svg { width: 20px; height: 20px; }
+  .toast {
+    position: fixed; top: 64px; left: 14px; right: 14px; z-index: 90;
+    background: var(--elev); border: 1.3px solid var(--accent); border-radius: 12px;
+    padding: 11px 14px; box-shadow: 0 12px 28px rgba(0,0,0,.6);
+    display: none; font-size: 12px;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.72);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-sheet {
+    width: 100%; max-width: 640px; height: 82vh; background: var(--sidebar);
+    border-top: 1.5px solid var(--accent); border-radius: 18px 18px 0 0;
+    display: flex; flex-direction: column; padding: 14px;
+  }
+  .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+  .bubble { padding: 10px 12px; border-radius: 12px; font-size: 12.2px; line-height: 1.45; white-space: pre-wrap; }
+  .bubble.user { align-self: flex-end; background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border: 1px solid var(--accent); max-width: 85%; }
+  .bubble.assistant { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); max-width: 92%; }
+  .console-out {
+    background: #05080f; color: #9ae6c6; font-family: Consolas, monospace; font-size: 11px;
+    padding: 10px; border-radius: 9px; border: 1px solid var(--border); min-height: 68px; max-height: 140px; overflow-y: auto; white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img id="brandLogo" src="media/norix-emblem-3d.png" alt="Norix Store" />
+      <div>
+        <div class="brand-title">NORIX STORE <span id="verShort" style="color:var(--muted);font-size:11px">7.0</span></div>
+        <div class="brand-sub" id="noriBadge">NORI v1.2.3 • ANDROID</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="pcStatusPill">Çevrimdışı</span>
+      <button class="btn gold sm" onclick="openAiModal()">✦ AI</button>
+    </div>
+  </header>
+
+  <main class="container" id="stage"></main>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-tab="home" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Ana Ekran</span>
+    </div>
+    <div class="nav-item" data-tab="games" onclick="switchTab('games')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9h12a4 4 0 0 1 4 4l-1 4.5a2.5 2.5 0 0 1-2.5 2.5L16 17.5H8L5.5 20A2.5 2.5 0 0 1 3 17.5L2 13a4 4 0 0 1 4-4z"/></svg>
+      <span>Oyunlar</span>
+    </div>
+    <div class="nav-item" data-tab="apps" onclick="switchTab('apps')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>Uygulamalar</span>
+    </div>
+    <div class="nav-item" data-tab="saved" onclick="switchTab('saved')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+      <span>Kaydedilenler</span>
+    </div>
+    <div class="nav-item" data-tab="connect" onclick="switchTab('connect')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14 0M8.5 16.05a6 6 0 0 1 7 0M12 19.5h.01"/></svg>
+      <span>Bağlantı</span>
+    </div>
+  </nav>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- Norix AI v3.5 Mobil Sohbet Çekmecesi -->
+  <div class="modal-bg" id="aiModal" onclick="if(event.target.id==='aiModal') closeAiModal()">
+    <div class="modal-sheet">
+      <div class="row-between" style="margin-bottom:8px">
+        <div>
+          <div style="font-weight:800;font-size:15px">✦ NORIX AI v3.5</div>
+          <div style="font-size:10.5px;color:var(--accent)">Nori v1.2.3 Çevrimdışı Mobil Asistan</div>
+        </div>
+        <button class="btn ghost sm" onclick="closeAiModal()">Kapat</button>
+      </div>
+      <div class="chat-log" id="aiChatLog"></div>
+      <div class="row" style="margin:6px 0" id="aiQuickRow">
+        <button class="btn ghost sm" onclick="sendAi('mor şimşek tema yap')">Mor Şimşek Tema</button>
+        <button class="btn ghost sm" onclick="sendAi('bana oyun öner')">Oyun Öner</button>
+        <button class="btn ghost sm" onclick="sendAi('sistem durumunu göster')">Sistem Durumu</button>
+      </div>
+      <div class="row" style="flex-wrap:nowrap">
+        <input class="input" id="aiInput" placeholder="Tema iste veya komut yaz..." onkeydown="if(event.key==='Enter') sendAi()" />
+        <button class="btn gold" onclick="sendAi()">Gönder</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const PRESET_THEMES = [
+  { id:'norix-classic-v50', name:'Klasik Tema', bg:'#060A14', surf:'#10182B', acc:'#00E0F8', acc2:'#8454F0', bdr:'#2E4466' },
+  { id:'koz-kehribar', name:'Köz ve Kehribar', bg:'#100B08', surf:'#211710', acc:'#E59A38', acc2:'#D95D39', bdr:'#60452C' },
+  { id:'zumrut-vadi', name:'Zümrüt Vadi', bg:'#07100D', surf:'#11231D', acc:'#20B886', acc2:'#2E9BB8', bdr:'#265244' },
+  { id:'gece-ametisti', name:'Gece Ametisti', bg:'#0C0915', surf:'#1A152E', acc:'#AC7AF0', acc2:'#4AA8F0', bdr:'#473770' },
+  { id:'buzul-mavisi', name:'Buzul Mavisi', bg:'#080D16', surf:'#131F33', acc:'#4AA8F0', acc2:'#7B8CE8', bdr:'#2D476E' },
+  { id:'mat-grafit', name:'Mat Grafit', bg:'#0B0D11', surf:'#181C24', acc:'#92A6BC', acc2:'#6E8096', bdr:'#374152' }
+];
+
+let APP = null;
+let IS_NATIVE = false;
+let ACTIVE_TAB = 'home';
+let SAVED_SUB = 'wishlist'; // wishlist | theme
+let SEARCH_Q = '';
+let DISCOVERED_PCS = [];
+let CONSOLE_OUT = "Nori v1.2.3 konsolu hazır. 'norix.info', 'sys.stats' veya 'vault.info' çalıştır.";
+
+function toast(msg) {
+  const el = document.getElementById('toastBox');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => el.style.display = 'none', 3200);
+}
+
+function applyThemeCss(t) {
+  if (!t) return;
+  const r = document.documentElement.style;
+  if (t.hexBgVoid) r.setProperty('--bg', t.hexBgVoid);
+  if (t.hexSurface) r.setProperty('--surface', t.hexSurface);
+  if (t.hexAccent) r.setProperty('--accent', t.hexAccent);
+  if (t.hexAccentSecondary) r.setProperty('--accent2', t.hexAccentSecondary);
+  if (t.hexBorder) r.setProperty('--border', t.hexBorder);
+  if (t.cornerRadius) r.setProperty('--radius', t.cornerRadius + 'px');
+  if (t.uiScale) r.setProperty('--scale', t.uiScale);
+}
+
+async function boot() {
+  try {
+    const r = await fetch('/api/state');
+    if (r.ok) {
+      APP = await r.json();
+      IS_NATIVE = APP.mode === 'native-android';
+      applyThemeCss(APP.theme);
+      render();
+      return;
+    }
+  } catch (e) {}
+
+  // PC Wi-Fi Companion Tarayıcı Modu (APK kurmadan telefon tarayıcısından doğrudan PC NORIX LAUNCHER'a bağlandı!)
+  IS_NATIVE = false;
+  let items = [];
+  let pcName = 'PC NORIX LAUNCHER';
+  let noriVer = '1.2.3-NoriOmniStudio';
+  try {
+    const cat = await (await fetch('/api/catalog')).json();
+    items = (cat.items || []).map(x => ({ ...x, wishlisted: false, installed: false }));
+    pcName = cat.pcName || pcName;
+    noriVer = cat.noriVersion || noriVer;
+  } catch (e) {}
+
+  APP = {
+    mode: 'pc-web-companion',
+    appName: 'NORIX STORE',
+    version: '5.7.0',
+    shortVersion: '7.0',
+    noriVersion: noriVer,
+    pcServerUrl: location.origin,
+    connectedPcName: pcName,
+    theme: { themeName: 'Klasik Tema', hexBgVoid:'#060A14', hexSurface:'#10182B', hexAccent:'#00E0F8', hexAccentSecondary:'#8454F0', hexBorder:'#2E4466', cornerRadius:12, uiScale:1 },
+    wishlistIds: JSON.parse(localStorage.getItem('norix_web_wish') || '[]'),
+    aiHistory: [{ role:'assistant', text:'Tarayıcı Eşlikçi Modundasın! Tam çevrimdışı Nori v1.2.3 ve Norix AI v3.5 için Android Norix Store APK uygulamasını kurabilirsin.' }],
+    items
+  };
+  APP.items.forEach(i => i.wishlisted = APP.wishlistIds.includes(i.appId));
+  document.getElementById('brandLogo').src = '/assets/norix-emblem-3d.png';
+  render();
+}
+
+function switchTab(tab) {
+  ACTIVE_TAB = tab;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === tab));
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderHeader() {
+  document.getElementById('verShort').textContent = APP.shortVersion || '7.0';
+  document.getElementById('noriBadge').textContent = `NORI v${(APP.noriVersion || '1.2.3').split('-')[0]} • ${IS_NATIVE ? 'ANDROID' : 'WI-FI MOD'}`;
+  const pill = document.getElementById('pcStatusPill');
+  if (APP.connectedPcName) {
+    pill.textContent = '● PC: ' + APP.connectedPcName;
+    pill.className = 'pill ok';
+  } else {
+    pill.textContent = 'Çevrimdışı';
+    pill.className = 'pill';
+  }
+}
+
+function render() {
+  if (!APP) return;
+  renderHeader();
+  const stage = document.getElementById('stage');
+  if (ACTIVE_TAB === 'home') stage.innerHTML = viewHome();
+  else if (ACTIVE_TAB === 'games') stage.innerHTML = viewCatalog('oyun');
+  else if (ACTIVE_TAB === 'apps') stage.innerHTML = viewCatalog('uygulama');
+  else if (ACTIVE_TAB === 'saved') stage.innerHTML = viewSaved();
+  else stage.innerHTML = viewConnect();
+}
+
+function viewHome() {
+  const hero = APP.items.find(x => x.appId === 'kizil-burc') || APP.items[0];
+  const heroHtml = hero ? `
+    <div class="hero" style="background-image:url('${hero.bannerUrl}')">
+      <div class="hero-body">
+        <div class="row" style="margin-bottom:4px">
+          <span class="pill gold">ÖNE ÇIKAN</span>
+          <span class="pill">v${hero.version}</span>
+          <span class="pill">${hero.sizeLabel}</span>
+        </div>
+        <h1>${esc(hero.name)}</h1>
+        <p>${esc(hero.description)}</p>
+        <div class="row">
+          <button class="btn emerald" onclick="handleInstallOrOpen('${hero.appId}')">${hero.installed ? '▶ AÇ' : (hero.apkAvailable ? '⬇ YÜKLE (.APK)' : '⬇ YÜKLE')}</button>
+          <button class="btn ${hero.wishlisted ? 'gold' : 'ghost'}" onclick="toggleWish('${hero.appId}')">${hero.wishlisted ? '★ İstek Listesinde' : '☆ İstek Listesi'}</button>
+        </div>
+      </div>
+    </div>` : '';
+
+  const pcBanner = `
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <div style="font-weight:800;font-size:13.5px;color:var(--accent)">PC NORIX LAUNCHER Bağlantısı</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:3px">
+            ${APP.connectedPcName ? `Bağlı: ${esc(APP.connectedPcName)} (${esc(APP.pcServerUrl)})` : 'PC NORIX LAUNCHER ile Wi-Fi üzerinden bağlanıp .apk indir & hesabını eşitle.'}
+          </div>
+        </div>
+        <button class="btn primary sm" onclick="switchTab('connect')">${APP.connectedPcName ? 'Yönet' : 'Bağlan'}</button>
+      </div>
+    </div>`;
+
+  const cards = APP.items.map(renderStoreCard).join('');
+  return `${heroHtml}${pcBanner}<div class="sec-title">Mağaza Vitrini <span class="tag">${APP.items.length} Paket</span></div><div class="grid-cards">${cards}</div>`;
+}
+
+function viewCatalog(kind) {
+  const label = kind === 'oyun' ? 'OYUNLAR' : 'UYGULAMALAR';
+  const list = APP.items.filter(i => i.kind === kind && (!SEARCH_Q || i.name.toLowerCase().includes(SEARCH_Q.toLowerCase())));
+  return `
+    <div class="row-between" style="margin-bottom:12px">
+      <div style="font-size:16px;font-weight:800">${label} (${list.length})</div>
+    </div>
+    <input class="input" style="margin-bottom:14px" value="${esc(SEARCH_Q)}" placeholder="${kind==='oyun'?'Oyunlarda ara...':'Uygulamalarda ara...'}" oninput="SEARCH_Q=this.value; render();" />
+    <div class="grid-cards">${list.map(renderStoreCard).join('')}</div>`;
+}
+
+function renderStoreCard(it) {
+  const btnText = it.installed ? '▶ Aç' : (it.apkAvailable ? '⬇ Yükle (.APK)' : '⬇ Yükle');
+  return `
+    <div class="store-card">
+      <div class="store-media" style="background-image:url('${it.bannerUrl}')">
+        <img class="store-ico" src="${it.iconUrl}" alt="" />
+        <span class="pill store-badge ${it.apkAvailable ? 'ok' : ''}">${it.apkAvailable ? 'APK Hazır' : esc(it.sizeLabel)}</span>
+      </div>
+      <div class="store-body">
+        <div class="store-name">${esc(it.name)}</div>
+        <div class="store-meta">v${esc(it.version)} • ${esc(it.developer)}</div>
+        <div class="store-desc">${esc(it.description)}</div>
+        <div class="row" style="margin-top:auto">
+          <button class="btn ${it.installed ? 'emerald' : 'primary'}" style="flex:1" onclick="handleInstallOrOpen('${it.appId}')">${btnText}</button>
+          <button class="btn ${it.wishlisted ? 'gold' : 'ghost'} sm" title="İstek Listesi" onclick="toggleWish('${it.appId}')">${it.wishlisted ? '★' : '☆'}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function viewSaved() {
+  const wishGames = APP.items.filter(i => i.wishlisted && i.kind === 'oyun');
+  const wishApps = APP.items.filter(i => i.wishlisted && i.kind === 'uygulama');
+
+  const tabs = `
+    <div class="seg-tabs">
+      <div class="seg-btn ${SAVED_SUB==='theme'?'active':''}" onclick="SAVED_SUB='theme'; render()">ÖZELLEŞTİRME</div>
+      <div class="seg-btn ${SAVED_SUB==='wishlist'?'active':''}" onclick="SAVED_SUB='wishlist'; render()">İSTEK LİSTESİ (${wishGames.length + wishApps.length})</div>
+    </div>`;
+
+  if (SAVED_SUB === 'wishlist') {
+    return `${tabs}
+      <div class="sec-title">OYUNLAR <span class="tag">(${wishGames.length})</span></div>
+      ${wishGames.length ? `<div class="grid-cards">${wishGames.map(renderStoreCard).join('')}</div>` : `<div class="card" style="color:var(--muted);font-size:12px">İstek listende henüz oyun yok. Oyunlar bölümündeki ☆ düğmesine basarak ekleyebilirsin.</div>`}
+      <div class="sec-title" style="margin-top:20px">UYGULAMALAR <span class="tag">(${wishApps.length})</span></div>
+      ${wishApps.length ? `<div class="grid-cards">${wishApps.map(renderStoreCard).join('')}</div>` : `<div class="card" style="color:var(--muted);font-size:12px">İstek listende henüz uygulama yok. Uygulamalar bölümündeki ☆ düğmesine basarak ekleyebilirsin.</div>`}`;
+  }
+
+  const tiles = PRESET_THEMES.map(p => `
+    <div class="theme-tile" style="background:linear-gradient(135deg,${p.surf},${p.bg});border-color:${APP.theme.themeId===p.id?p.acc:p.bdr}" onclick="pickTheme('${p.id}')">
+      <div class="dots"><div class="dot" style="background:${p.acc}"></div><div class="dot" style="background:${p.acc2}"></div></div>
+      <div style="font-weight:800;font-size:12.5px">${APP.theme.themeId===p.id?'✓ ':''}${p.name}</div>
+    </div>`).join('');
+
+  return `${tabs}
+    <div class="card">
+      <div style="font-weight:800;color:var(--accent);margin-bottom:10px">Hazır Temalar (Hesaba Bağlı)</div>
+      <div class="theme-grid">${tiles}</div>
+      <div style="margin-top:14px">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">Köşe Yuvarlaklığı: ${APP.theme.cornerRadius || 12}px</div>
+        <input type="range" min="4" max="20" value="${APP.theme.cornerRadius || 12}" style="width:100%" onchange="setRadius(this.value)" />
+      </div>
+    </div>`;
+}
+
+function viewConnect() {
+  const discoveredHtml = DISCOVERED_PCS.length
+    ? DISCOVERED_PCS.map(h => `<div class="row-between" style="padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:9px;margin-top:8px"><div><div style="font-weight:700;font-size:12px">${esc(h.title)}</div><div style="font-size:10.5px;color:var(--accent)">${esc(h.url)}</div></div><button class="btn emerald sm" onclick="connectPc('${esc(h.url)}')">Bağlan</button></div>`).join('')
+    : '<div style="font-size:11px;color:var(--muted);margin-top:6px">Aynı Wi-Fi ağındaki PC NORIX LAUNCHER açıkken "PC Ara"ya basabilir veya IP adresini yazabilirsin.</div>';
+
+  return `
+    <div class="card" style="border-color:var(--accent)">
+      <div style="font-weight:800;font-size:14.5px;color:var(--accent);margin-bottom:6px">PC NORIX LAUNCHER Bağlantısı</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">PC'deki NORIX LAUNCHER → USB Master ekranından Wi-Fi sunucusunu başlattıktan sonra aşağıdan bağlan.</div>
+      <div class="row" style="flex-wrap:nowrap;margin-bottom:10px">
+        <input class="input" id="pcUrlInput" value="${esc(APP.pcServerUrl || 'http://192.168.1.10:4646')}" placeholder="http://192.168.1.x:4646" />
+        <button class="btn primary" onclick="connectPc(document.getElementById('pcUrlInput').value)">Bağlan</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        ${IS_NATIVE ? `<button class="btn ghost sm" onclick="discoverPcs()">🔍 Wi-Fi'de PC Ara</button>` : ''}
+        <button class="btn emerald sm" onclick="syncAccountWithPc('pull')">⬇ PC'den Hesabımı Çek</button>
+        <button class="btn gold sm" onclick="syncAccountWithPc('push')">⬆ Hesabımı PC'ye Gönder</button>
+      </div>
+      ${discoveredHtml}
+    </div>
+
+    <div class="card" style="border-color:var(--gold)">
+      <div style="font-weight:800;font-size:14.5px;color:var(--gold);margin-bottom:6px">Norix Hesap Kodu</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:12px">PC NORIX LAUNCHER ile birebir aynı hesap kodu sistemidir. Tema, istek listesi ve ayarların taşınır; yüklü uygulamalar bağımsız kalır.</div>
+      <button class="btn primary" style="width:100%;margin-bottom:12px" onclick="copyAccountCode()">Kodu Kopyala</button>
+      <textarea id="restoreCodeInput" rows="3" placeholder="Hesap kodunu buraya yapıştır..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost" style="flex:1" onclick="pasteAccountCode()">Yapıştır</button>
+        <button class="btn emerald" style="flex:1" onclick="restoreAccountCode()">Hesabı Geri Yükle</button>
+      </div>
+    </div>
+
+    ${IS_NATIVE ? `
+    <div class="card">
+      <div style="font-weight:800;font-size:13.5px;color:var(--emerald);margin-bottom:8px">Nori v1.2.3 Mobil Çekirdek Konsolu</div>
+      <div class="console-out" id="consoleOut">${esc(CONSOLE_OUT)}</div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost sm" onclick="runConsole('norix.info')">norix.info</button>
+        <button class="btn ghost sm" onclick="runConsole('sys.stats')">sys.stats</button>
+        <button class="btn ghost sm" onclick="runConsole('vault.info')">vault.info</button>
+      </div>
+    </div>` : ''}`;
+}
+
+async function toggleWish(appId) {
+  if (IS_NATIVE) {
+    const res = await (await fetch('/api/wishlist/toggle', { method:'POST', body: JSON.stringify({ appId }) })).json();
+    if (res.state) APP = res.state;
+    toast(res.added ? 'İstek Listesine eklendi!' : 'İstek Listesinden çıkarıldı.');
+  } else {
+    const idx = APP.wishlistIds.indexOf(appId);
+    if (idx >= 0) APP.wishlistIds.splice(idx, 1); else APP.wishlistIds.unshift(appId);
+    localStorage.setItem('norix_web_wish', JSON.stringify(APP.wishlistIds));
+    APP.items.forEach(i => i.wishlisted = APP.wishlistIds.includes(i.appId));
+    toast(idx < 0 ? 'İstek Listesine eklendi!' : 'İstek Listesinden çıkarıldı.');
+  }
+  render();
+}
+
+async function pickTheme(id) {
+  const p = PRESET_THEMES.find(x => x.id === id);
+  if (!p) return;
+  const payload = { themeId:p.id, themeName:p.name, hexBgVoid:p.bg, hexSurface:p.surf, hexAccent:p.acc, hexAccentSecondary:p.acc2, hexBorder:p.bdr };
+  if (IS_NATIVE) {
+    const res = await (await fetch('/api/theme', { method:'POST', body: JSON.stringify(payload) })).json();
+    if (res.state) APP = res.state;
+  } else {
+    Object.assign(APP.theme, payload);
+  }
+  applyThemeCss(APP.theme);
+  render();
+  toast(p.name + ' uygulandı!');
+}
+
+async function setRadius(v) {
+  const r = parseInt(v, 10) || 12;
+  APP.theme.cornerRadius = r;
+  applyThemeCss(APP.theme);
+  if (IS_NATIVE) await fetch('/api/theme', { method:'POST', body: JSON.stringify({ cornerRadius: r }) });
+  render();
+}
+
+async function handleInstallOrOpen(appId) {
+  const it = APP.items.find(x => x.appId === appId);
+  if (!it) return;
+  if (IS_NATIVE) {
+    if (it.installed && it.androidPackage) {
+      const r = await (await fetch('/api/app/open', { method:'POST', body: JSON.stringify({ packageName: it.androidPackage }) })).json();
+      toast(r.message);
+      return;
+    }
+    toast('APK hazırlanıyor / indiriliyor...');
+    const r = await (await fetch('/api/apk/install', { method:'POST', body: JSON.stringify({ appId }) })).json();
+    toast(r.message);
+  } else {
+    if (it.apkUrl) { window.location.href = it.apkUrl; toast('APK indiriliyor...'); }
+    else toast('Bu paket için PC NORIX LAUNCHER → Yayımla sekmesinden .apk ekleyebilirsin.');
+  }
+}
+
+async function discoverPcs() {
+  if (!IS_NATIVE) return;
+  const r = await (await fetch('/api/pc/discover')).json();
+  DISCOVERED_PCS = r.hosts || [];
+  render();
+  toast(DISCOVERED_PCS.length ? `${DISCOVERED_PCS.length} PC bulundu!` : 'Henüz PC bulunamadı; PC\'de Wi-Fi sunucusunu başlattığından emin ol.');
+}
+
+async function connectPc(url) {
+  if (!IS_NATIVE) { toast('Tarayıcı zaten PC sunucusuna bağlı!'); return; }
+  toast('PC NORIX LAUNCHER\'a bağlanılıyor...');
+  const r = await (await fetch('/api/pc/connect', { method:'POST', body: JSON.stringify({ url }) })).json();
+  if (r.state) APP = r.state;
+  render();
+  toast(r.message);
+}
+
+async function syncAccountWithPc(direction) {
+  if (IS_NATIVE) {
+    const r = await (await fetch('/api/pc/sync-account', { method:'POST', body: JSON.stringify({ direction }) })).json();
+    if (r.state) { APP = r.state; applyThemeCss(APP.theme); }
+    render();
+    toast(r.message);
+  } else {
+    if (direction === 'pull') {
+      const r = await (await fetch('/api/account/code')).json();
+      if (r.ok && r.code) { await navigator.clipboard?.writeText(r.code); toast('PC hesap kodu panoya alındı!'); }
+    } else {
+      const code = document.getElementById('restoreCodeInput')?.value || '';
+      const r = await (await fetch('/api/account/sync', { method:'POST', body: JSON.stringify({ code }) })).json();
+      toast(r.message || 'Gönderildi');
+    }
+  }
+}
+
+async function copyAccountCode() {
+  const r = await (await fetch('/api/account/code')).json();
+  if (!IS_NATIVE && r.code) { try { await navigator.clipboard.writeText(r.code); } catch {} }
+  toast(r.message || 'Hesap kodun panoya kopyalandı.');
+}
+
+async function pasteAccountCode() {
+  const box = document.getElementById('restoreCodeInput');
+  if (!box) return;
+  if (IS_NATIVE) {
+    const r = await (await fetch('/api/clipboard/paste')).json();
+    if (r.text) box.value = r.text;
+  } else {
+    try { box.value = await navigator.clipboard.readText(); } catch { toast('Yapıştırmak için kutuya uzun bas.'); }
+  }
+}
+
+async function restoreAccountCode() {
+  const code = (document.getElementById('restoreCodeInput')?.value || '').trim();
+  if (!code) { toast('Lütfen önce hesap kodunu yapıştır.'); return; }
+  if (IS_NATIVE) {
+    const r = await (await fetch('/api/account/restore', { method:'POST', body: JSON.stringify({ code }) })).json();
+    if (r.state) { APP = r.state; applyThemeCss(APP.theme); render(); }
+    toast(r.message);
+  } else {
+    const r = await (await fetch('/api/account/sync', { method:'POST', body: JSON.stringify({ code }) })).json();
+    toast(r.message);
+  }
+}
+
+async function runConsole(cmd) {
+  const r = await (await fetch('/api/console', { method:'POST', body: JSON.stringify({ command: cmd }) })).json();
+  CONSOLE_OUT = r.output || '';
+  const el = document.getElementById('consoleOut');
+  if (el) el.textContent = CONSOLE_OUT;
+}
+
+function openAiModal() {
+  document.getElementById('aiModal').style.display = 'flex';
+  renderChat();
+}
+function closeAiModal() { document.getElementById('aiModal').style.display = 'none'; }
+function renderChat() {
+  const log = document.getElementById('aiChatLog');
+  log.innerHTML = (APP.aiHistory || []).map(t => `<div class="bubble ${t.role}">${esc((t.text || '').replace(/\*\*/g,''))}</div>`).join('');
+  log.scrollTop = log.scrollHeight;
+}
+async function sendAi(preset) {
+  const inp = document.getElementById('aiInput');
+  const prompt = (preset !== undefined ? preset : inp.value).trim();
+  if (!prompt) return;
+  inp.value = '';
+  if (!IS_NATIVE) { toast('Tam Norix AI v3.5 çevrimdışı motoru Android Norix Store APK içinde çalışır.'); return; }
+  const r = await (await fetch('/api/ai', { method:'POST', body: JSON.stringify({ prompt }) })).json();
+  if (r.state) { APP = r.state; applyThemeCss(APP.theme); render(); }
+  renderChat();
+}
+
+function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+boot();
+</script>
+</body>
+</html>
