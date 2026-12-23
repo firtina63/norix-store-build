@@ -1,3 +1,4 @@
+﻿using Norix.Store.Android.UI;
 using System.IO;
 using Android.App;
 using Android.Content.PM;
@@ -47,6 +48,12 @@ namespace Norix.Store.Android
             _webView.SetWebChromeClient(new WebChromeClient());
 
             SetContentView(_webView);
+        var rootView = Window?.DecorView?.FindViewById(Android.Resource.Id.Content);
+        if (rootView != null)
+        {
+            var insets = NorixLayoutGuard.Normalize(statusBarPx: 64, navBarPx: 64, cutoutPx: 32);
+            rootView.SetPadding(insets.LeftPx, insets.TopPx, insets.RightPx, insets.BottomPx);
+        }
             _webView.LoadUrl(_bridge.BaseUrl);
         }
 
@@ -64,3 +71,4 @@ namespace Norix.Store.Android
         }
     }
 }
+
